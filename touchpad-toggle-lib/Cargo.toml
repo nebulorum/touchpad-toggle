@@ -1,0 +1,15 @@
+[package]
+name = "touchpad-toggle-lib"
+description = "Library for controlling the touchpad on TongFang laptops with a Uniwill HID controller"
+license = "MIT"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+udev = { workspace = true }
+thiserror = { workspace = true }
+
+nix = { version = "0.27", features = ["ioctl"] }
+
+[lints]
+workspace = true

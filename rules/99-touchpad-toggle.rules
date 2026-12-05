@@ -1,0 +1,5 @@
+# Grants rw access to the touchpad's hidraw node so touchpad-toggle can run
+# unprivileged. i2c-hid binds with a different driver name depending on
+# kernel version, hence both variants.
+KERNELS=="i2c-UNIW0001:00", SUBSYSTEMS=="i2c", DRIVERS=="i2c_hid", ATTRS{name}=="UNIW0001:00", SUBSYSTEM=="hidraw", MODE="0666"
+KERNELS=="i2c-UNIW0001:00", SUBSYSTEMS=="i2c", DRIVERS=="i2c_hid_acpi", ATTRS{name}=="UNIW0001:00", SUBSYSTEM=="hidraw", MODE="0666"

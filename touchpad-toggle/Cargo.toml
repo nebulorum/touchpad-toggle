@@ -1,0 +1,27 @@
+[package]
+name = "touchpad-toggle"
+description = "Single command to turn the touchpad on TongFang laptops with a Uniwill HID controller on/off"
+license = "MIT"
+version = "0.1.0"
+edition = "2021"
+
+[package.metadata.deb]
+assets = [
+    [
+        "target/release/touchpad-toggle",
+        "usr/bin/",
+        "755",
+    ],
+    [
+        "rules/99-touchpad-toggle.rules",
+        "lib/udev/rules.d/",
+        "644",
+    ],
+]
+
+[dependencies]
+touchpad-toggle-lib = { path = "../touchpad-toggle-lib" }
+clap = { version = "4.5", features = ["derive"] }
+
+[lints]
+workspace = true
