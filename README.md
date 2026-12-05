@@ -71,5 +71,6 @@ this repository is required for that.
 
 Structure, state handling and ioctl wrappers follow
 [tongfang-touchpad](https://github.com/bobozaur/tongfang-touchpad) by Bogdan
-Mircea (MIT). The report descriptor parsing idea comes from the local
-`tuxedo-touchpad-switch-rs` project.
+Mircea (MIT). The report descriptor using logic of 
+C++ driver [tuxedo-touchpad-switch](https://github.com/tuxedocomputers/tuxedo-touchpad-switch)
+by Werner Sembach (TUXEDO Computers GmbH, GPL-3.0-or-later).

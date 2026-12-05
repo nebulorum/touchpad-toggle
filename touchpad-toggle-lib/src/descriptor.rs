@@ -31,7 +31,7 @@ ioctl_read!(_desc, HID_IOC_MAGIC, HIDIOCGRDESC_NR, RawReportDescriptor);
 /// ```text
 /// Usage Page (Digitizer)
 /// Usage (Finger)
-/// Collection (Application)
+/// Collection (Physical)
 /// Usage (Surface Switch)
 /// Usage (Surface Button Switch)
 /// ```
