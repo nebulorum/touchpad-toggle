@@ -38,7 +38,18 @@ environment.
 
 ## Building
 
-Requires Rust and libudev headers (`libudev-dev`/`systemd-devel`).
+With Nix:
+
+```console
+$ nix build .#touchpad-toggle
+$ ./result/bin/touchpad-toggle status
+$ nix run .# -- toggle
+```
+
+`nix develop` gives a shell with cargo, rustc, clippy, rustfmt and libudev;
+`nix flake check` builds the package (including unit tests).
+
+With plain cargo — requires Rust and libudev headers (`libudev-dev`/`systemd-devel`):
 
 ```console
 $ cargo build --release
