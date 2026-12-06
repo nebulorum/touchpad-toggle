@@ -38,9 +38,9 @@
             nativeBuildInputs = [ pkgs.pkg-config ];
             buildInputs = [ pkgs.systemd ];
 
-            postInstall = ''
-              install -Dm644 rules/99-touchpad-toggle.rules $out/lib/udev/rules.d/99-touchpad-toggle.rules
-            '';
+            # postInstall = ''
+            #   install -Dm644 rules/99-touchpad-toggle.rules $out/lib/udev/rules.d/99-touchpad-toggle.rules
+            # '';
 
             meta = {
               mainProgram = "touchpad-toggle";

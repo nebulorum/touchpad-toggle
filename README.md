@@ -1,7 +1,7 @@
 # touchpad-toggle
 
-A single command that turns the touchpad on TongFang/Uniwill laptops
-(`i2c-UNIW0001:00`) on and off at the firmware level.
+A single command that turns the touchpad on Tuxedo and TongFang/Uniwill 
+laptops (`i2c-UNIW0001:00`) on and off at the firmware level.
 
 No daemon, no D-Bus, no Wayland/GNOME integration, no async runtime: the
 binary finds the touchpad, sends one HID feature report, and exits.
@@ -13,7 +13,7 @@ node, read and written through the `HIDIOCGFEATURE`/`HIDIOCSFEATURE` ioctls.
 
 The report id of that feature is assigned by the firmware and differs between
 hardware revisions (e.g. `7` on a GM7PX9N, `6` on a GM1IPA0N-style board), so
-instead of hardcoding it, the tool extracts it at runtime from the device's
+instead of hard coding it, the tool extracts it at runtime from the device's
 HID report descriptor: it locates the Digitizer *Surface Switch / Surface
 Button Switch* collection and takes the id of the `Report ID` item that
 follows it. The detected id is then validated with a state read before being
@@ -63,8 +63,8 @@ $ sudo install -m644 rules/99-touchpad-toggle.rules /lib/udev/rules.d/
 $ sudo udevadm control --reload && sudo udevadm trigger
 ```
 
-The udev rule grants rw access to the device node so the command works without
-sudo. After reloading the rules, replug is not needed: `udevadm trigger`
+The udev rule grants read and write access to the device node so the command works without
+sudo. After reloading the rules, re-plug is not needed: `udevadm trigger`
 applies the new mode.
 
 Note: firmware resets the feature on suspend. If you want the state restored
